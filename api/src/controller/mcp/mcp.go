@@ -8,9 +8,9 @@ import (
 
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
-	"github.com/Satoru314/Kobo-13900K/api/src/controller/schema"
-	"github.com/Satoru314/Kobo-13900K/api/src/domain"
-	"github.com/Satoru314/Kobo-13900K/api/src/usecase"
+	"github.com/Satoru314/Kobo-13900H/api/src/controller/schema"
+	"github.com/Satoru314/Kobo-13900H/api/src/domain"
+	"github.com/Satoru314/Kobo-13900H/api/src/usecase"
 )
 
 // Usecase is what the MCP servers need from the usecase.

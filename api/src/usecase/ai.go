@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/Satoru314/Kobo-13900K/api/src/domain"
+	"github.com/Satoru314/Kobo-13900H/api/src/domain"
 )
 
 // GetAIView returns the catalog and the current development/review choices.

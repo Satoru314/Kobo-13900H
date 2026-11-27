@@ -9,7 +9,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Satoru314/Kobo-13900K/api/src/domain"
+	"github.com/Satoru314/Kobo-13900H/api/src/domain"
 )
 
 func (u *Usecase) ListProjects(ctx context.Context) ([]domain.Project, error) {

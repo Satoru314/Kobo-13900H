@@ -9,7 +9,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Satoru314/Kobo-13900K/api/src/domain"
+	"github.com/Satoru314/Kobo-13900H/api/src/domain"
 )
 
 // Rules about tasks shared by the use cases.

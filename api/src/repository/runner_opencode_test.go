@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Satoru314/Kobo-13900K/api/src/usecase"
+	"github.com/Satoru314/Kobo-13900H/api/src/usecase"
 )
 
 type openCodeEnv struct {

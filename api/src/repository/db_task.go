@@ -6,8 +6,8 @@ import (
 
 	"gorm.io/gorm/clause"
 
-	"github.com/Satoru314/Kobo-13900K/api/src/domain"
-	"github.com/Satoru314/Kobo-13900K/api/src/repository/model"
+	"github.com/Satoru314/Kobo-13900H/api/src/domain"
+	"github.com/Satoru314/Kobo-13900H/api/src/repository/model"
 )
 
 func (d *DB) CreateTask(ctx context.Context, t *domain.Task) error {

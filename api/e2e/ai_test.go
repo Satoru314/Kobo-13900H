@@ -3,8 +3,8 @@ package e2e
 import (
 	"testing"
 
-	"github.com/Satoru314/Kobo-13900K/api/src/controller/schema"
-	"github.com/Satoru314/Kobo-13900K/api/src/domain"
+	"github.com/Satoru314/Kobo-13900H/api/src/controller/schema"
+	"github.com/Satoru314/Kobo-13900H/api/src/domain"
 )
 
 // The settings screen picks one AI normally, or a separate one for review. The

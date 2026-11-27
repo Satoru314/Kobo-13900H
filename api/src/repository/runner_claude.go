@@ -10,7 +10,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Satoru314/Kobo-13900K/api/src/usecase"
+	"github.com/Satoru314/Kobo-13900H/api/src/usecase"
 )
 
 // claudeDisallowedTools lists the Claude Code tools kobo's AI never needs. They

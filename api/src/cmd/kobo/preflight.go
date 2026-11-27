@@ -11,7 +11,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Satoru314/Kobo-13900K/api/src/repository"
+	"github.com/Satoru314/Kobo-13900H/api/src/repository"
 )
 
 const versionTimeout = 15 * time.Second

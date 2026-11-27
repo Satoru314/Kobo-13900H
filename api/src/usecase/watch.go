@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/Satoru314/Kobo-13900K/api/src/domain"
+	"github.com/Satoru314/Kobo-13900H/api/src/domain"
 )
 
 // CheckCI looks at the CI of every task in ci and moves the finished ones on.

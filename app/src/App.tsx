@@ -146,7 +146,7 @@ export function App() {
       <header style={{ padding: '18px max(16px, 2.5vw) 14px', flexShrink: 0, borderBottom: '1px solid #e3e2df', background: '#f5f5f3', display: 'flex', alignItems: 'center', gap: 16 }}>
         <div style={{ display: 'flex', flexDirection: 'column', lineHeight: 1 }}>
           <span style={{ fontFamily: 'Inter, sans-serif', fontSize: 24, fontWeight: 800, letterSpacing: '-0.02em', color: '#1f1e1b' }}>Kobo</span>
-          <span style={{ fontFamily: 'Inter, sans-serif', fontSize: 10, fontWeight: 700, letterSpacing: '0.1em', color: '#55534e', marginTop: 3 }}>13900K</span>
+          <span style={{ fontFamily: 'Inter, sans-serif', fontSize: 10, fontWeight: 700, letterSpacing: '0.1em', color: '#55534e', marginTop: 3 }}>13900H</span>
         </div>
         {error && <span style={{ fontSize: 13, fontWeight: 600, color: '#cf222e' }}>{error}</span>}
         <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 10 }}>

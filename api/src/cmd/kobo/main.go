@@ -17,13 +17,13 @@ import (
 
 	"github.com/labstack/echo/v4"
 
-	"github.com/Satoru314/Kobo-13900K/api/src/controller/mcp"
-	"github.com/Satoru314/Kobo-13900K/api/src/controller/rest"
-	"github.com/Satoru314/Kobo-13900K/api/src/controller/web"
-	"github.com/Satoru314/Kobo-13900K/api/src/controller/worker"
-	"github.com/Satoru314/Kobo-13900K/api/src/notify"
-	"github.com/Satoru314/Kobo-13900K/api/src/repository"
-	"github.com/Satoru314/Kobo-13900K/api/src/usecase"
+	"github.com/Satoru314/Kobo-13900H/api/src/controller/mcp"
+	"github.com/Satoru314/Kobo-13900H/api/src/controller/rest"
+	"github.com/Satoru314/Kobo-13900H/api/src/controller/web"
+	"github.com/Satoru314/Kobo-13900H/api/src/controller/worker"
+	"github.com/Satoru314/Kobo-13900H/api/src/notify"
+	"github.com/Satoru314/Kobo-13900H/api/src/repository"
+	"github.com/Satoru314/Kobo-13900H/api/src/usecase"
 )
 
 func main() {

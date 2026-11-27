@@ -7,7 +7,7 @@ import (
 	"slices"
 	"sort"
 
-	"github.com/Satoru314/Kobo-13900K/api/migrations"
+	"github.com/Satoru314/Kobo-13900H/api/migrations"
 )
 
 // migrationNames lists the embedded SQL files in the order they are applied.

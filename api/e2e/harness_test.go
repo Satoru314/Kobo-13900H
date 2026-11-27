@@ -21,13 +21,13 @@ import (
 
 	"github.com/labstack/echo/v4"
 
-	"github.com/Satoru314/Kobo-13900K/api/src/controller/mcp"
-	"github.com/Satoru314/Kobo-13900K/api/src/controller/rest"
-	"github.com/Satoru314/Kobo-13900K/api/src/controller/schema"
-	"github.com/Satoru314/Kobo-13900K/api/src/domain"
-	"github.com/Satoru314/Kobo-13900K/api/src/notify"
-	"github.com/Satoru314/Kobo-13900K/api/src/repository"
-	"github.com/Satoru314/Kobo-13900K/api/src/usecase"
+	"github.com/Satoru314/Kobo-13900H/api/src/controller/mcp"
+	"github.com/Satoru314/Kobo-13900H/api/src/controller/rest"
+	"github.com/Satoru314/Kobo-13900H/api/src/controller/schema"
+	"github.com/Satoru314/Kobo-13900H/api/src/domain"
+	"github.com/Satoru314/Kobo-13900H/api/src/notify"
+	"github.com/Satoru314/Kobo-13900H/api/src/repository"
+	"github.com/Satoru314/Kobo-13900H/api/src/usecase"
 )
 
 // ---- fakes ----

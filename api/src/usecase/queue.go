@@ -9,7 +9,7 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/Satoru314/Kobo-13900K/api/src/domain"
+	"github.com/Satoru314/Kobo-13900H/api/src/domain"
 )
 
 // ListQueue lists the waiting tasks in the order they will run.

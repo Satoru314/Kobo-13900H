@@ -1,4 +1,4 @@
-module github.com/Satoru314/Kobo-13900K/api
+module github.com/Satoru314/Kobo-13900H/api
 
 go 1.27.3
 

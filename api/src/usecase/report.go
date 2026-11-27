@@ -8,7 +8,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Satoru314/Kobo-13900K/api/src/domain"
+	"github.com/Satoru314/Kobo-13900H/api/src/domain"
 )
 
 // AI reports. Runs are serial, so a report always belongs to the one running task.

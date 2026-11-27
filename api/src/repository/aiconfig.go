@@ -7,7 +7,7 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/Satoru314/Kobo-13900K/api/src/usecase"
+	"github.com/Satoru314/Kobo-13900H/api/src/usecase"
 )
 
 // AIProvider is one runner kobo can start, from the providers section of ai.json.

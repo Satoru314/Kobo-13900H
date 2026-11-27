@@ -3,8 +3,8 @@ package repository
 import (
 	"context"
 
-	"github.com/Satoru314/Kobo-13900K/api/src/domain"
-	"github.com/Satoru314/Kobo-13900K/api/src/repository/model"
+	"github.com/Satoru314/Kobo-13900H/api/src/domain"
+	"github.com/Satoru314/Kobo-13900H/api/src/repository/model"
 )
 
 func (d *DB) GetAISetting(ctx context.Context) (domain.AISetting, error) {

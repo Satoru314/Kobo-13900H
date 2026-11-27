@@ -11,9 +11,9 @@ import (
 
 	"github.com/labstack/echo/v4"
 
-	"github.com/Satoru314/Kobo-13900K/api/src/controller/schema"
-	"github.com/Satoru314/Kobo-13900K/api/src/domain"
-	"github.com/Satoru314/Kobo-13900K/api/src/usecase"
+	"github.com/Satoru314/Kobo-13900H/api/src/controller/schema"
+	"github.com/Satoru314/Kobo-13900H/api/src/domain"
+	"github.com/Satoru314/Kobo-13900H/api/src/usecase"
 )
 
 // Usecase is what the REST API needs from the usecase.

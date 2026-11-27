@@ -3,7 +3,7 @@ package usecase
 import (
 	"time"
 
-	"github.com/Satoru314/Kobo-13900K/api/src/domain"
+	"github.com/Satoru314/Kobo-13900H/api/src/domain"
 )
 
 // Inputs of more than one value, and outputs that no domain type has the shape of.

@@ -1,4 +1,4 @@
-# Kobo-13900K 設計
+# Kobo-13900H 設計
 
 ## 概要
 
@@ -484,7 +484,7 @@ erDiagram
 ### スクリーンショットの置き場所
 
 - 画面を変えた PR のスクリーンショットは、`KOBO_SHOTS_REPO` のリポジトリの main ブランチに置く
-- 置く場所は `<対象リポジトリ名>/task-<番号>-<連番>.png`（例: `Kobo-13900K/task-2-1.png`）
+- 置く場所は `<対象リポジトリ名>/task-<番号>-<連番>.png`（例: `Kobo-13900H/task-2-1.png`）
 - PR には `https://github.com/<KOBO_SHOTS_REPO>/blob/main/<パス>?raw=true` で貼る
 - 撮る・置く・貼るのは AI の仕事で、kobo は指示文でリポジトリ名を伝えるだけ
 
@@ -493,7 +493,7 @@ erDiagram
 テストファイル（`_test.go`）は各ファイルの隣に置く。
 
 ```
-Kobo-13900K/
+Kobo-13900H/
 ├── Makefile                       make migrate（マイグレーション）、make check（起動前の確認）
 ├── ai.json                        AI プロバイダーとモデルのカタログ
 ├── api/
