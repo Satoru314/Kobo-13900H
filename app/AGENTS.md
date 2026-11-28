@@ -23,14 +23,15 @@ app/src/
 
 | フォルダ | import してよい | してはいけない |
 |---|---|---|
-| routes/ | hooks, components, lib, types | - |
+| routes/ | hooks, api, components, lib, types | - |
 | hooks/ | api, lib, types | components, routes |
 | components/ | lib, types, ほかの components | hooks, api, routes |
 | api/ | types | lib, hooks, components, routes |
 | lib/ | types | React を含めほかの全部 |
 | types/ | なし | 全部 |
 
-- routes/ の「してはいけない」は空。routes は組み立ての層で、`__root.tsx` は useServerEvents のために api/events.ts も import する
+- routes は組み立ての層。GET を1つ呼ぶだけなら、routes から api のフックを直接呼ぶ（例: `_board.tsx` の useTasks、`__root.tsx` の useServerEvents）。api のフックをそのまま返すだけの hooks/ のフックは作らない
+- hooks/ のフックを作るのは、複数のフックをまとめるとき、画面の中の状態を持つとき、操作を組み立てるときだけ
 - 同じフォルダの中の import はこの表の外（api/ の client.ts・keys.ts、lib/ の flow.ts→rounds.ts、components 同士）
 - `npm run lint`（eslint-plugin-boundaries）が表の「してはいけない」向きを検査する
 

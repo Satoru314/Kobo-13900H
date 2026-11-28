@@ -34,8 +34,8 @@ export default [
     rules: {
       'boundaries/dependencies': ['error', {
         // Unlisted pairs are allowed; the table's forbidden column is what fails.
-        // routes/ has nothing forbidden (it is the composition layer, and
-        // __root.tsx also imports api/events.ts for useServerEvents).
+        // routes/ has nothing forbidden: it is the composition layer, and calls
+        // api hooks directly when a page needs one GET (see app/AGENTS.md).
         default: 'allow',
         policies: [
           {
