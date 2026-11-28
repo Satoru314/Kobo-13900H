@@ -562,31 +562,24 @@ Kobo-13900H/
 
 ### フロント
 
+決まり（ファイル構造、import の向き、部品とフックの分担、URL での画面切り替え、データの扱い、見た目）は [app/AGENTS.md](../app/AGENTS.md) にまとめた。ここには、なぜこの形かだけを書く。
+
 ```
 app/src/
-├── main.tsx            QueryClient を作って App を包む
-├── App.tsx             画面の切り替え（ボード / 設定）と、開いている詳細だけ
+├── main.tsx            QueryClient と RouterProvider で起動する
 ├── index.css           Tailwind と、色・フォントのテーマ（@theme）
-├── api/                サーバーとのやりとりだけ。画面のことは知らない
-│   ├── client.ts       fetch して JSON を返す call()
-│   ├── types.ts        REST でやりとりする型
-│   ├── keys.ts         クエリキー（名札）の定義
-│   ├── tasks.ts ...    1エンドポイント＝1フック（useQuery / useMutation）。主題ごとにファイルを分ける
-│   └── events.ts       SSE を受けて、keys.ts のキーで取り直させる
-├── shared/             2つ以上の画面で使う部品と定数（Spinner、アイコン、mode の表示名）
-├── header/             上の帯（一時停止、設定への切り替え）
-├── board/              ボード（箱・カード・矢印）。layout.ts が寸法と矢印の計算
-├── composer/           タスクの発行フォーム（プロジェクトの選択と登録、mode）
-├── settings/           AI の設定
-└── detail/             タスクの詳細パネル
+├── types/              サーバーとやりとりするデータの型
+├── lib/                React を使わない計算と定数（並び順、寸法と矢印、実行フローの文など）
+├── api/                サーバーとのやりとり（client、keys、REST のフック、SSE）
+├── hooks/              用途ごとのフック（api のフックと手元の状態の組み合わせ）
+├── components/         見た目の部品（Header、Spinner、board/、composer/、detail/、settings/）
+└── routes/             TanStack Router のファイルベースのルート（URL が画面を切り替える）
 ```
 
-- **api/** のフックは、キーと取り直しまで含めてサーバーとのやりとりを閉じ込める。キーはフックの中でだけ使い、画面は TanStack Query を直接呼ばない
-- **画面のフォルダ**には、部品（`*.tsx`）と、その画面の用途ごとのフック（`useComposer` など）を置く。用途のフックは api/ のフックと画面の中の状態（入力中の文字、開いているメニューなど）を組み合わせ、部品は呼んで描くだけにする。api/ のフックをそのまま返すだけになるなら、用途のフックは作らず api/ のフックを直接呼ぶ
-- その画面でしか使わない変換や計算（実行フローの文、夜間の時間帯の文字、並び順）は、その画面のフォルダに置く
-- サーバーのデータは手元で書き換えない。書くときは mutation で送り、終わったらそのキーのデータを取り直す（設定と一時停止は、返ってきた値でそのまま置き換える）
-- 見た目は Tailwind のクラスで書く。色とフォントは `index.css` の `@theme` だけで定義し、クラス名は `text-ink` `border-line` のようにテーマの名前で書く。寸法が計算で決まるもの（ボードの幅や高さ）だけ `style` に書く
-- Tailwind の preflight（ブラウザの既定のスタイルを消す CSS）は入れない。画面はブラウザの既定の上に作ってある
+- **役割で切る**：フォルダは画面ごとではなく役割1種類で切る。api/ はサーバーとのやりとり、lib/ は React を使わない計算、hooks/ は api のフックと手元の状態の組み合わせ、components/ は描画、routes/ は hooks と components をつないで URL に割り当てる。どこに何があるかは役割から決まり、import の向きはこの順で一方通行になる
+- **import を一方通行にする**：routes → hooks → api → types、components → lib → types。components は api や hooks を呼ばず、データも操作も props で受け取る。向きは app/ の `npm run lint`（eslint-plugin-boundaries）で検査する
+- **バックエンドの層との対応**：types/ は controller/schema が REST に送る形、api/ は REST と SSE の受け口、hooks/ は主題ごとに api と手元の状態を組み合わせる usecase の役割、components/ は描画だけ、routes/ はそれらを URL に組み立てる（cmd/kobo の組み立てに近い）
+- 画面は URL で切り替わる（/、/settings、/tasks/:id）。URL を直接開いても同じ画面になるよう、サーバーは /api・/mcp・/health 以外のパスに index.html を返す
 
 ### worker
 

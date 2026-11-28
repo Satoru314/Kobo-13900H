@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { call } from './client';
 import { keys } from './keys';
-import type { Mode, Task, TaskDetail, TaskEvent, TaskSummary } from './types';
+import type { Mode, Task, TaskDetail, TaskEvent, TaskSummary } from '../types';
 
 export function useTasks() {
   return useQuery({ queryKey: keys.tasks, queryFn: () => call<TaskSummary[]>('GET', '/tasks') });

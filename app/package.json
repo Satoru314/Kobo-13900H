@@ -4,18 +4,24 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build && touch ../api/src/controller/web/dist/.gitkeep"
+    "lint": "eslint .",
+    "build": "npm run lint && tsc -b && vite build && touch ../api/src/controller/web/dist/.gitkeep"
   },
   "dependencies": {
     "@tanstack/react-query": "5.108.4",
+    "@tanstack/react-router": "1.170.46",
     "react": "18.3.1",
     "react-dom": "18.3.1"
   },
   "devDependencies": {
     "@tailwindcss/vite": "4.3.5",
+    "@tanstack/router-plugin": "1.168.48",
     "@types/react": "18.3.12",
     "@types/react-dom": "18.3.1",
+    "@typescript-eslint/parser": "8.74.0",
     "@vitejs/plugin-react": "4.3.3",
+    "eslint": "10.16.0",
+    "eslint-plugin-boundaries": "7.4.5",
     "tailwindcss": "4.3.5",
     "typescript": "5.6.3",
     "vite": "5.4.10"
