@@ -542,7 +542,7 @@ Kobo-13900H/
 │           ├── worker/            キューの worker と、CI・PR のポーリング
 │           └── web/               埋め込んだ GUI を / で配信（dist/ は app/ のビルド結果）
 │
-├── app/                           フロント（Vite + React + TypeScript）
+├── app/                           フロント（Vite + React + TypeScript、TanStack Query、Tailwind）。下の「フロント」
 ├── docs/design.md
 ├── compose.yaml                   Postgres
 └── .env.example```
@@ -559,6 +559,34 @@ Kobo-13900H/
 - 起動時にマイグレーションを適用しない。未適用のものがあれば起動しない（`make migrate` で適用する）
 - 起動時に外部コマンドとディレクトリを確認する。コマンドがないとき、`--version` の出力から版を読めないとき、版が kobo の使う機能の最低バージョンより古いときは起動しない。機能を試して判定せず、最低バージョンとの比較で判定する。最低バージョンは `preflight.go` の表で1か所に管理し、実行ファイルの名前ではなく役割（gh、git、claude、opencode、playwright-mcp）で引く。`make check` でも同じ確認ができる
 - 実行時にパッケージやブラウザをインストールしない。`npx` や対話シェルの PATH 読み込みも使わない
+
+### フロント
+
+```
+app/src/
+├── main.tsx            QueryClient を作って App を包む
+├── App.tsx             画面の切り替え（ボード / 設定）と、開いている詳細だけ
+├── index.css           Tailwind と、色・フォントのテーマ（@theme）
+├── api/                サーバーとのやりとりだけ。画面のことは知らない
+│   ├── client.ts       fetch して JSON を返す call()
+│   ├── types.ts        REST でやりとりする型
+│   ├── keys.ts         クエリキー（名札）の定義
+│   ├── tasks.ts ...    1エンドポイント＝1フック（useQuery / useMutation）。主題ごとにファイルを分ける
+│   └── events.ts       SSE を受けて、keys.ts のキーで取り直させる
+├── shared/             2つ以上の画面で使う部品と定数（Spinner、アイコン、mode の表示名）
+├── header/             上の帯（一時停止、設定への切り替え）
+├── board/              ボード（箱・カード・矢印）。layout.ts が寸法と矢印の計算
+├── composer/           タスクの発行フォーム（プロジェクトの選択と登録、mode）
+├── settings/           AI の設定
+└── detail/             タスクの詳細パネル
+```
+
+- **api/** のフックは、キーと取り直しまで含めてサーバーとのやりとりを閉じ込める。キーはフックの中でだけ使い、画面は TanStack Query を直接呼ばない
+- **画面のフォルダ**には、部品（`*.tsx`）と、その画面の用途ごとのフック（`useComposer` など）を置く。用途のフックは api/ のフックと画面の中の状態（入力中の文字、開いているメニューなど）を組み合わせ、部品は呼んで描くだけにする。api/ のフックをそのまま返すだけになるなら、用途のフックは作らず api/ のフックを直接呼ぶ
+- その画面でしか使わない変換や計算（実行フローの文、夜間の時間帯の文字、並び順）は、その画面のフォルダに置く
+- サーバーのデータは手元で書き換えない。書くときは mutation で送り、終わったらそのキーのデータを取り直す（設定と一時停止は、返ってきた値でそのまま置き換える）
+- 見た目は Tailwind のクラスで書く。色とフォントは `index.css` の `@theme` だけで定義し、クラス名は `text-ink` `border-line` のようにテーマの名前で書く。寸法が計算で決まるもの（ボードの幅や高さ）だけ `style` に書く
+- Tailwind の preflight（ブラウザの既定のスタイルを消す CSS）は入れない。画面はブラウザの既定の上に作ってある
 
 ### worker
 
