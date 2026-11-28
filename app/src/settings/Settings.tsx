@@ -31,7 +31,6 @@ export function Settings() {
     <div className="flex max-w-[680px] flex-col gap-4">
       <div className="flex flex-col gap-1.5">
         <h2 className="m-0 text-[24px] font-bold text-ink">設定</h2>
-        <p className={`${NOTE} text-muted`}>新しく始まるセッションで使うAIです。すでに始まった開発・レビューは、開始時のAIのまま続きます。</p>
       </div>
       <section className="flex flex-col gap-4 border border-line bg-white px-5 py-4.5">
         <h3 className="m-0 text-[14px] font-bold text-sub">AI</h3>
@@ -56,7 +55,7 @@ export function Settings() {
             {s.review && <AIDetail model={s.review} />}
           </label>
         ) : (
-          <p className={`${NOTE} text-faint`}>レビューもコーディングと同じAIを使います。</p>
+          <p className={`${NOTE} text-faint`}>レビューとコーディングに同じAIを使います。</p>
         )}
       </section>
       {s.error && <p className="m-0 text-[13px] font-semibold text-red">{s.error}</p>}

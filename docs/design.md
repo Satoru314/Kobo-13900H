@@ -196,23 +196,23 @@ AI は `report_blocked` で理由を添えて報告できる（例: 要件に大
 
 ### ユーザー向け
 
-GUI からは REST、AI（Claude Code / opencode）からは同じ機能を MCP ツールとして呼ぶ。
+GUI からは REST、AI（Claude Code / opencode）からは同じ機能を MCP ツールとして呼ぶ。REST と変更通知（SSE）は `/api` の下に置き、それ以外のパスは GUI の画面の URL に使う。
 
 | メソッド | パス | MCP ツール | 内容 |
 |---|---|---|---|
-| GET | `/projects` | `list_projects` | 登録済みプロジェクト（リポジトリ）一覧 |
-| GET | `/projects/candidates` | - | `~/programF` 直下のディレクトリ一覧。登録済みか、登録できない理由（git ではない / origin が GitHub ではない）を付ける |
-| POST | `/projects` | - | ディレクトリ名を指定してプロジェクトを登録する |
-| POST | `/tasks` | `create_task` | タスク発行。ディレクトリ名・タイトル・本文・mode を指定。未登録のリポジトリならここで登録し、owner / name / default_branch は git remote から埋める |
-| GET | `/tasks` | `list_tasks` | タスク一覧。status で絞り込み、`finished` は既定で除く。各タスクにプロジェクトのディレクトリ名、PR の URL と番号、最新の CI の状態（pending / success / failure）を付ける |
-| GET | `/tasks/{id}` | `get_task` | 詳細。PR リンク、レビュー結果、開発・レビューのセッションで使った AI |
-| GET | `/tasks/{id}/events` | `get_task_events` | 実行フロー（dev と review の event を時系列で） |
-| PATCH | `/tasks/{id}` | `update_task` | タイトル・本文・mode の変更。`develop` と `error` の間だけ |
-| POST | `/tasks/{id}/cancel` | `cancel_task` | 取り消し。`develop` の間だけ。`cancelled` にする |
-| POST | `/tasks/{id}/retry` | `retry_task` | `error` のタスクを、エラー前の status に戻してキューに入れる |
-| GET | `/queue` | `get_queue` | 次に実行される順のタスク一覧 |
-| GET | `/ai` | - | AI モデルのカタログ（各モデルの `off_peak` を含む）と、いまの開発・レビューの選択 |
-| PUT | `/ai/setting` | - | 開発・レビューの AI を変更する。`separate_review` で分離する |
+| GET | `/api/projects` | `list_projects` | 登録済みプロジェクト（リポジトリ）一覧 |
+| GET | `/api/projects/candidates` | - | `~/programF` 直下のディレクトリ一覧。登録済みか、登録できない理由（git ではない / origin が GitHub ではない）を付ける |
+| POST | `/api/projects` | - | ディレクトリ名を指定してプロジェクトを登録する |
+| POST | `/api/tasks` | `create_task` | タスク発行。ディレクトリ名・タイトル・本文・mode を指定。未登録のリポジトリならここで登録し、owner / name / default_branch は git remote から埋める |
+| GET | `/api/tasks` | `list_tasks` | タスク一覧。status で絞り込み、`finished` は既定で除く。各タスクにプロジェクトのディレクトリ名、PR の URL と番号、最新の CI の状態（pending / success / failure）を付ける |
+| GET | `/api/tasks/{id}` | `get_task` | 詳細。PR リンク、レビュー結果、開発・レビューのセッションで使った AI |
+| GET | `/api/tasks/{id}/events` | `get_task_events` | 実行フロー（dev と review の event を時系列で） |
+| PATCH | `/api/tasks/{id}` | `update_task` | タイトル・本文・mode の変更。`develop` と `error` の間だけ |
+| POST | `/api/tasks/{id}/cancel` | `cancel_task` | 取り消し。`develop` の間だけ。`cancelled` にする |
+| POST | `/api/tasks/{id}/retry` | `retry_task` | `error` のタスクを、エラー前の status に戻してキューに入れる |
+| GET | `/api/queue` | `get_queue` | 次に実行される順のタスク一覧 |
+| GET | `/api/ai` | - | AI モデルのカタログ（各モデルの `off_peak` を含む）と、いまの開発・レビューの選択 |
+| PUT | `/api/ai/setting` | - | 開発・レビューの AI を変更する。`separate_review` で分離する |
 
 ### AI 向け
 
@@ -228,15 +228,15 @@ GUI からは REST、AI（Claude Code / opencode）からは同じ機能を MCP 
 
 | メソッド | パス | 内容 |
 |---|---|---|
-| GET | `/` | GUI（状態一覧の画面） |
-| GET | `/events` | 変更通知（SSE）。GUI が開いている間つなぎっぱなしにする |
+| GET | `/*` | GUI。`/api`・`/mcp`・`/health` 以外のパスは、ファイルがなければ `index.html` を返す（`/settings` など画面の URL を直接開けるように） |
+| GET | `/api/events` | 変更通知（SSE）。GUI が開いている間つなぎっぱなしにする |
 | GET | `/health` | 生存確認 |
 
 ### 変更通知（SSE）
 
 バックエンドでの変更を、GUI にすぐ反映する。
 
-- `GET /events` は `text/event-stream` で、task が変わるたびに `{"task_id": 15}` を流す。中身は ID だけで、GUI は一覧を `GET /tasks` で取り直し、その task の詳細を開いていれば詳細も取り直す（データの形は REST のものだけにする）
+- `GET /api/events` は `text/event-stream` で、task が変わるたびに `{"task_id": 15}` を流す。中身は ID だけで、GUI は一覧を `GET /api/tasks` で取り直し、その task の詳細を開いていれば詳細も取り直す（データの形は REST のものだけにする）
 - 配るのは usecase の notifier。task を変える usecase（task / queue / completion / ci / pr）が、トランザクションのコミット後に呼ぶ。kobo は1プロセスなので、プロセス内で購読者ごとのチャネルに配るだけでよい
 - GUI は `EventSource` でつなぐ。切れたら自動でつなぎ直し、つなぎ直したときは一覧を丸ごと取り直す（切れている間の通知は追わない）
 - 経過時間などの時間で変わる表示は、サーバーから流さず GUI が数える
@@ -533,7 +533,7 @@ Kobo-13900H/
 │       │   ├── playwright.go      AI に渡すブラウザ（Playwright MCP）
 │       │   └── command.go         外部コマンドの実行
 │       │
-│       ├── notify/                変更の通知（GUI の /events へ）と、キューの worker を起こす合図
+│       ├── notify/                変更の通知（GUI の /api/events へ）と、キューの worker を起こす合図
 │       │
 │       └── controller/
 │           ├── schema/            REST と MCP が送受信する形（Schema）と、usecase の結果からの詰め替え

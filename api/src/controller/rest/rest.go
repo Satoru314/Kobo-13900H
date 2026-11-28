@@ -46,27 +46,32 @@ type API struct {
 	changes Changes
 }
 
-// Register adds every REST route to e and maps usecase errors to HTTP statuses.
+// Register adds the REST API and the change notices (SSE) under /api, and the
+// health check at /health, and maps usecase errors to HTTP statuses. Every other
+// path is left to the GUI.
 func Register(e *echo.Echo, uc Usecase, changes Changes) {
 	a := &API{uc: uc, changes: changes}
 	e.HTTPErrorHandler = errorHandler
-	e.GET("/tasks", a.listTasks)
-	e.POST("/tasks", a.createTask)
-	e.GET("/tasks/:id", a.getTask)
-	e.GET("/tasks/:id/events", a.listTaskEvents)
-	e.PATCH("/tasks/:id", a.editTask)
-	e.POST("/tasks/:id/cancel", a.cancelTask)
-	e.POST("/tasks/:id/retry", a.retryTask)
-	e.GET("/projects", a.listProjects)
-	e.GET("/projects/candidates", a.listProjectCandidates)
-	e.POST("/projects", a.addProject)
-	e.GET("/queue", a.listQueue)
-	e.GET("/queue/state", a.getQueueState)
-	e.POST("/queue/pause", a.pauseQueue)
-	e.POST("/queue/resume", a.resumeQueue)
-	e.GET("/ai", a.getAI)
-	e.PUT("/ai/setting", a.setAISetting)
-	e.GET("/events", a.events)
+	g := e.Group("/api")
+	g.GET("/tasks", a.listTasks)
+	g.POST("/tasks", a.createTask)
+	g.GET("/tasks/:id", a.getTask)
+	g.GET("/tasks/:id/events", a.listTaskEvents)
+	g.PATCH("/tasks/:id", a.editTask)
+	g.POST("/tasks/:id/cancel", a.cancelTask)
+	g.POST("/tasks/:id/retry", a.retryTask)
+	g.GET("/projects", a.listProjects)
+	g.GET("/projects/candidates", a.listProjectCandidates)
+	g.POST("/projects", a.addProject)
+	g.GET("/queue", a.listQueue)
+	g.GET("/queue/state", a.getQueueState)
+	g.POST("/queue/pause", a.pauseQueue)
+	g.POST("/queue/resume", a.resumeQueue)
+	g.GET("/ai", a.getAI)
+	g.PUT("/ai/setting", a.setAISetting)
+	g.GET("/events", a.events)
+	// An unknown API path is a 404, not the GUI's page.
+	g.Any("/*", func(echo.Context) error { return echo.ErrNotFound })
 	e.GET("/health", a.health)
 }
 
