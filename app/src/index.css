@@ -1,0 +1,50 @@
+/* Tailwind without its preflight: the screens are built on the browser's own defaults. */
+@layer theme, base, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-transparent: transparent;
+
+  --color-page: #f5f5f3;
+  --color-ink: #1f1e1b;
+  --color-text: #24231f;
+  --color-sub: #3a3935;
+  --color-muted: #55534e;
+  --color-dim: #4a4843;
+  --color-faint: #6b6964;
+  --color-disabled: #8a8780;
+  --color-dot: #9b9993;
+
+  --color-line: #d6d5d1;
+  --color-divider: #e3e2df;
+  --color-arrow: #cfcdc8;
+  --color-hover: #efefed;
+  --color-row-hover: #f6f6f4;
+  --color-primary-hover: #1a1916;
+
+  --color-red: #cf222e;
+  --color-error: #d44c47;
+  --color-orange: #b4441c;
+  --color-green: #1f883d;
+  --color-ci-success: #1a7f37;
+  --color-ci-pending: #bf8700;
+  --color-blue: #0969da;
+  --color-visor: #54aeff;
+  --color-link: #1f63b8;
+  --color-link-hover: #164a8a;
+
+  --font-sans: 'Noto Sans JP', 'Hiragino Sans', system-ui, sans-serif;
+  --font-inter: Inter, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --animate-spin: spin 0.8s linear infinite;
+}
+
+@layer base {
+  html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+  body { margin: 0; background: var(--color-page); }
+  button, input, select, textarea { font-family: inherit; }
+}

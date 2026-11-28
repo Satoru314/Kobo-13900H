@@ -317,14 +317,15 @@ func (h *harness) setAI(dev, review string, separate bool) {
 	}
 }
 
-// rest sends a request and decodes the JSON response into out. It returns the status code.
+// rest sends a request to the REST API (path is under /api) and decodes the JSON
+// response into out. It returns the status code.
 func (h *harness) rest(method, path string, body any, out any) int {
 	h.t.Helper()
 	var buf bytes.Buffer
 	if body != nil {
 		_ = json.NewEncoder(&buf).Encode(body)
 	}
-	req, _ := http.NewRequest(method, h.srv.URL+path, &buf)
+	req, _ := http.NewRequest(method, h.srv.URL+"/api"+path, &buf)
 	if body != nil {
 		req.Header.Set("Content-Type", "application/json")
 	}

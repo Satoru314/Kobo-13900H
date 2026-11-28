@@ -196,23 +196,23 @@ AI は `report_blocked` で理由を添えて報告できる（例: 要件に大
 
 ### ユーザー向け
 
-GUI からは REST、AI（Claude Code / opencode）からは同じ機能を MCP ツールとして呼ぶ。
+GUI からは REST、AI（Claude Code / opencode）からは同じ機能を MCP ツールとして呼ぶ。REST と変更通知（SSE）は `/api` の下に置き、それ以外のパスは GUI の画面の URL に使う。
 
 | メソッド | パス | MCP ツール | 内容 |
 |---|---|---|---|
-| GET | `/projects` | `list_projects` | 登録済みプロジェクト（リポジトリ）一覧 |
-| GET | `/projects/candidates` | - | `~/programF` 直下のディレクトリ一覧。登録済みか、登録できない理由（git ではない / origin が GitHub ではない）を付ける |
-| POST | `/projects` | - | ディレクトリ名を指定してプロジェクトを登録する |
-| POST | `/tasks` | `create_task` | タスク発行。ディレクトリ名・タイトル・本文・mode を指定。未登録のリポジトリならここで登録し、owner / name / default_branch は git remote から埋める |
-| GET | `/tasks` | `list_tasks` | タスク一覧。status で絞り込み、`finished` は既定で除く。各タスクにプロジェクトのディレクトリ名、PR の URL と番号、最新の CI の状態（pending / success / failure）を付ける |
-| GET | `/tasks/{id}` | `get_task` | 詳細。PR リンク、レビュー結果、開発・レビューのセッションで使った AI |
-| GET | `/tasks/{id}/events` | `get_task_events` | 実行フロー（dev と review の event を時系列で） |
-| PATCH | `/tasks/{id}` | `update_task` | タイトル・本文・mode の変更。`develop` と `error` の間だけ |
-| POST | `/tasks/{id}/cancel` | `cancel_task` | 取り消し。`develop` の間だけ。`cancelled` にする |
-| POST | `/tasks/{id}/retry` | `retry_task` | `error` のタスクを、エラー前の status に戻してキューに入れる |
-| GET | `/queue` | `get_queue` | 次に実行される順のタスク一覧 |
-| GET | `/ai` | - | AI モデルのカタログ（各モデルの `off_peak` を含む）と、いまの開発・レビューの選択 |
-| PUT | `/ai/setting` | - | 開発・レビューの AI を変更する。`separate_review` で分離する |
+| GET | `/api/projects` | `list_projects` | 登録済みプロジェクト（リポジトリ）一覧 |
+| GET | `/api/projects/candidates` | - | `~/programF` 直下のディレクトリ一覧。登録済みか、登録できない理由（git ではない / origin が GitHub ではない）を付ける |
+| POST | `/api/projects` | - | ディレクトリ名を指定してプロジェクトを登録する |
+| POST | `/api/tasks` | `create_task` | タスク発行。ディレクトリ名・タイトル・本文・mode を指定。未登録のリポジトリならここで登録し、owner / name / default_branch は git remote から埋める |
+| GET | `/api/tasks` | `list_tasks` | タスク一覧。status で絞り込み、`finished` は既定で除く。各タスクにプロジェクトのディレクトリ名、PR の URL と番号、最新の CI の状態（pending / success / failure）を付ける |
+| GET | `/api/tasks/{id}` | `get_task` | 詳細。PR リンク、レビュー結果、開発・レビューのセッションで使った AI |
+| GET | `/api/tasks/{id}/events` | `get_task_events` | 実行フロー（dev と review の event を時系列で） |
+| PATCH | `/api/tasks/{id}` | `update_task` | タイトル・本文・mode の変更。`develop` と `error` の間だけ |
+| POST | `/api/tasks/{id}/cancel` | `cancel_task` | 取り消し。`develop` の間だけ。`cancelled` にする |
+| POST | `/api/tasks/{id}/retry` | `retry_task` | `error` のタスクを、エラー前の status に戻してキューに入れる |
+| GET | `/api/queue` | `get_queue` | 次に実行される順のタスク一覧 |
+| GET | `/api/ai` | - | AI モデルのカタログ（各モデルの `off_peak` を含む）と、いまの開発・レビューの選択 |
+| PUT | `/api/ai/setting` | - | 開発・レビューの AI を変更する。`separate_review` で分離する |
 
 ### AI 向け
 
@@ -228,15 +228,15 @@ GUI からは REST、AI（Claude Code / opencode）からは同じ機能を MCP 
 
 | メソッド | パス | 内容 |
 |---|---|---|
-| GET | `/` | GUI（状態一覧の画面） |
-| GET | `/events` | 変更通知（SSE）。GUI が開いている間つなぎっぱなしにする |
+| GET | `/*` | GUI。`/api`・`/mcp`・`/health` 以外のパスは、ファイルがなければ `index.html` を返す（`/settings` など画面の URL を直接開けるように） |
+| GET | `/api/events` | 変更通知（SSE）。GUI が開いている間つなぎっぱなしにする |
 | GET | `/health` | 生存確認 |
 
 ### 変更通知（SSE）
 
 バックエンドでの変更を、GUI にすぐ反映する。
 
-- `GET /events` は `text/event-stream` で、task が変わるたびに `{"task_id": 15}` を流す。中身は ID だけで、GUI は一覧を `GET /tasks` で取り直し、その task の詳細を開いていれば詳細も取り直す（データの形は REST のものだけにする）
+- `GET /api/events` は `text/event-stream` で、task が変わるたびに `{"task_id": 15}` を流す。中身は ID だけで、GUI は一覧を `GET /api/tasks` で取り直し、その task の詳細を開いていれば詳細も取り直す（データの形は REST のものだけにする）
 - 配るのは usecase の notifier。task を変える usecase（task / queue / completion / ci / pr）が、トランザクションのコミット後に呼ぶ。kobo は1プロセスなので、プロセス内で購読者ごとのチャネルに配るだけでよい
 - GUI は `EventSource` でつなぐ。切れたら自動でつなぎ直し、つなぎ直したときは一覧を丸ごと取り直す（切れている間の通知は追わない）
 - 経過時間などの時間で変わる表示は、サーバーから流さず GUI が数える
@@ -533,7 +533,7 @@ Kobo-13900H/
 │       │   ├── playwright.go      AI に渡すブラウザ（Playwright MCP）
 │       │   └── command.go         外部コマンドの実行
 │       │
-│       ├── notify/                変更の通知（GUI の /events へ）と、キューの worker を起こす合図
+│       ├── notify/                変更の通知（GUI の /api/events へ）と、キューの worker を起こす合図
 │       │
 │       └── controller/
 │           ├── schema/            REST と MCP が送受信する形（Schema）と、usecase の結果からの詰め替え
@@ -542,7 +542,7 @@ Kobo-13900H/
 │           ├── worker/            キューの worker と、CI・PR のポーリング
 │           └── web/               埋め込んだ GUI を / で配信（dist/ は app/ のビルド結果）
 │
-├── app/                           フロント（Vite + React + TypeScript）
+├── app/                           フロント（Vite + React + TypeScript、TanStack Query、Tailwind）。下の「フロント」
 ├── docs/design.md
 ├── compose.yaml                   Postgres
 └── .env.example```
@@ -559,6 +559,34 @@ Kobo-13900H/
 - 起動時にマイグレーションを適用しない。未適用のものがあれば起動しない（`make migrate` で適用する）
 - 起動時に外部コマンドとディレクトリを確認する。コマンドがないとき、`--version` の出力から版を読めないとき、版が kobo の使う機能の最低バージョンより古いときは起動しない。機能を試して判定せず、最低バージョンとの比較で判定する。最低バージョンは `preflight.go` の表で1か所に管理し、実行ファイルの名前ではなく役割（gh、git、claude、opencode、playwright-mcp）で引く。`make check` でも同じ確認ができる
 - 実行時にパッケージやブラウザをインストールしない。`npx` や対話シェルの PATH 読み込みも使わない
+
+### フロント
+
+```
+app/src/
+├── main.tsx            QueryClient を作って App を包む
+├── App.tsx             画面の切り替え（ボード / 設定）と、開いている詳細だけ
+├── index.css           Tailwind と、色・フォントのテーマ（@theme）
+├── api/                サーバーとのやりとりだけ。画面のことは知らない
+│   ├── client.ts       fetch して JSON を返す call()
+│   ├── types.ts        REST でやりとりする型
+│   ├── keys.ts         クエリキー（名札）の定義
+│   ├── tasks.ts ...    1エンドポイント＝1フック（useQuery / useMutation）。主題ごとにファイルを分ける
+│   └── events.ts       SSE を受けて、keys.ts のキーで取り直させる
+├── shared/             2つ以上の画面で使う部品と定数（Spinner、アイコン、mode の表示名）
+├── header/             上の帯（一時停止、設定への切り替え）
+├── board/              ボード（箱・カード・矢印）。layout.ts が寸法と矢印の計算
+├── composer/           タスクの発行フォーム（プロジェクトの選択と登録、mode）
+├── settings/           AI の設定
+└── detail/             タスクの詳細パネル
+```
+
+- **api/** のフックは、キーと取り直しまで含めてサーバーとのやりとりを閉じ込める。キーはフックの中でだけ使い、画面は TanStack Query を直接呼ばない
+- **画面のフォルダ**には、部品（`*.tsx`）と、その画面の用途ごとのフック（`useComposer` など）を置く。用途のフックは api/ のフックと画面の中の状態（入力中の文字、開いているメニューなど）を組み合わせ、部品は呼んで描くだけにする。api/ のフックをそのまま返すだけになるなら、用途のフックは作らず api/ のフックを直接呼ぶ
+- その画面でしか使わない変換や計算（実行フローの文、夜間の時間帯の文字、並び順）は、その画面のフォルダに置く
+- サーバーのデータは手元で書き換えない。書くときは mutation で送り、終わったらそのキーのデータを取り直す（設定と一時停止は、返ってきた値でそのまま置き換える）
+- 見た目は Tailwind のクラスで書く。色とフォントは `index.css` の `@theme` だけで定義し、クラス名は `text-ink` `border-line` のようにテーマの名前で書く。寸法が計算で決まるもの（ボードの幅や高さ）だけ `style` に書く
+- Tailwind の preflight（ブラウザの既定のスタイルを消す CSS）は入れない。画面はブラウザの既定の上に作ってある
 
 ### worker
 

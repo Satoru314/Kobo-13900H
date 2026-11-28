@@ -91,33 +91,3 @@ export interface Candidate {
   registered: boolean;
   problem?: 'not_git' | 'not_github';
 }
-
-async function call<T>(method: string, path: string, body?: unknown): Promise<T> {
-  const res = await fetch(path, {
-    method,
-    headers: body === undefined ? undefined : { 'Content-Type': 'application/json' },
-    body: body === undefined ? undefined : JSON.stringify(body),
-  });
-  const data = await res.json();
-  if (!res.ok) throw new Error(data.error ?? `${method} ${path}: ${res.status}`);
-  return data as T;
-}
-
-export const api = {
-  tasks: () => call<TaskSummary[]>('GET', '/tasks'),
-  task: (id: number) => call<TaskDetail>('GET', `/tasks/${id}`),
-  events: (id: number) => call<TaskEvent[]>('GET', `/tasks/${id}/events`),
-  create: (project: string, title: string, description: string, mode: Mode) =>
-    call<Task>('POST', '/tasks', { project, title, description, mode }),
-  retry: (id: number) => call<Task>('POST', `/tasks/${id}/retry`),
-  cancel: (id: number) => call<Task>('POST', `/tasks/${id}/cancel`),
-  queueState: () => call<{ paused: boolean }>('GET', '/queue/state'),
-  pause: () => call<{ paused: boolean }>('POST', '/queue/pause'),
-  resume: () => call<{ paused: boolean }>('POST', '/queue/resume'),
-  projects: () => call<Project[]>('GET', '/projects'),
-  candidates: () => call<Candidate[]>('GET', '/projects/candidates'),
-  addProject: (dir: string) => call<Project>('POST', '/projects', { dir }),
-  ai: () => call<AIView>('GET', '/ai'),
-  saveAISetting: (setting: Pick<AISetting, 'dev_ai' | 'review_ai' | 'separate_review'>) =>
-    call<AISetting>('PUT', '/ai/setting', setting),
-};
