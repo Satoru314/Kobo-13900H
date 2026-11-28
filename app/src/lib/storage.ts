@@ -1,4 +1,4 @@
-import type { Mode } from '../api/types';
+import type { Mode } from '../types';
 
 // The project and mode last chosen in this browser, so the next task starts with them.
 // Storage can be unavailable (private windows); it is a convenience only.

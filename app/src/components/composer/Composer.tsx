@@ -1,13 +1,36 @@
-import { Spinner } from '../shared/Spinner';
+import type { FormEvent } from 'react';
+import type { Candidate, Mode, Project } from '../../types';
+import { Spinner } from '../Spinner';
 import { ModeMenu } from './ModeMenu';
 import { ProjectPicker } from './ProjectPicker';
-import { useComposer } from './useComposer';
 
 const FIELD = 'border-0 bg-transparent p-0 focus:outline-none placeholder:text-disabled';
 
+// The form's data and actions, filled in by the useComposer hook: what is typed,
+// the chosen project and mode, the project picker, and sending.
+export interface ComposerModel {
+  projects: Project[];
+  project: string;
+  chooseProject: (dir: string) => void;
+  mode: Mode;
+  chooseMode: (mode: Mode) => void;
+  schedule: string;
+  title: string;
+  setTitle: (title: string) => void;
+  description: string;
+  setDescription: (description: string) => void;
+  candidates: Candidate[] | undefined;
+  openPicker: () => void;
+  closePicker: () => void;
+  addProject: (dir: string) => void;
+  adding: string;
+  busy: boolean;
+  submit: (event: FormEvent) => void;
+  error: string;
+}
+
 // Composer is the form under the board that issues a task.
-export function Composer() {
-  const c = useComposer();
+export function Composer({ c }: { c: ComposerModel }) {
   return (
     <div className="box-border flex shrink-0 justify-center px-4 pt-0 pb-5">
       <div className="relative w-[min(760px,100%)]">

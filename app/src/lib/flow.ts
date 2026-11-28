@@ -1,4 +1,4 @@
-import type { Status, TaskEvent } from '../api/types';
+import type { Status, TaskEvent } from '../types';
 import { ROUND_RESULTS } from './rounds';
 
 const STATUS_TEXT: Partial<Record<Status, string>> = {

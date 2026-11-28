@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import type { Mode } from '../api/types';
-import { CHECK_PATH } from '../shared/icons';
-import { MODE_NAMES } from '../shared/modes';
+import type { Mode } from '../../types';
+import { CHECK_PATH } from '../../lib/icons';
+import { MODE_NAMES } from '../../lib/modes';
 
 // ModeMenu chooses how soon the task runs. schedule is the dev AI's off-peak
 // window, shown next to 夜間.

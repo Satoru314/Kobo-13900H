@@ -1,6 +1,6 @@
 import { useCancelTask, useRetryTask, useTask, useTaskEvents } from '../api/tasks';
-import type { TaskDetail } from '../api/types';
-import { flow } from './flow';
+import type { TaskDetail } from '../types';
+import { flow } from '../lib/flow';
 
 function aiText(detail: TaskDetail | undefined, role: 'dev' | 'review'): string {
   const s = detail?.sessions?.find((x) => x.role === role);

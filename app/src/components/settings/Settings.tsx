@@ -1,7 +1,6 @@
-import type { AIModel } from '../api/types';
-import { Spinner } from '../shared/Spinner';
+import type { AIModel, AISetting } from '../../types';
+import { Spinner } from '../Spinner';
 import { AIDetail } from './AIDetail';
-import { useAISettings } from './useAISettings';
 
 const LABEL = 'flex flex-col gap-1.5 text-[13px] font-semibold text-sub';
 const NOTE = 'm-0 text-[13px] leading-[1.7]';
@@ -14,8 +13,21 @@ function ModelSelect({ value, models, disabled, change }: { value: string; model
   );
 }
 
-export function Settings() {
-  const s = useAISettings();
+// The settings screen's data and actions, filled in by the useAISettings hook:
+// the catalog, the current choice, and the three changes it allows.
+export interface AISettingsModel {
+  models: AIModel[];
+  setting: AISetting | undefined;
+  dev: AIModel | undefined;
+  review: AIModel | undefined;
+  saving: boolean;
+  error: string;
+  changeDev: (id: string) => void;
+  changeReview: (id: string) => void;
+  toggleSplit: () => void;
+}
+
+export function Settings({ s }: { s: AISettingsModel }) {
   const setting = s.setting;
 
   if (!setting) {

@@ -1,6 +1,6 @@
-import type { Status, TaskSummary } from '../api/types';
+import type { Status, TaskSummary } from '../../types';
 import { Card } from './Card';
-import { CARD, HDR, type BoardLayout } from './layout';
+import { CARD, HDR, type BoardLayout } from '../../lib/layout';
 
 // A running task sits on top of its box with a visor and this label beside it.
 const VISOR: Partial<Record<Status, string>> = { developing: '開発中', fixing: '修正中', reviewing: 'レビュー' };

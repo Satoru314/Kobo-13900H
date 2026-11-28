@@ -1,5 +1,5 @@
 import { useAI, useSaveAISetting } from '../api/ai';
-import type { AISetting } from '../api/types';
+import type { AISetting } from '../types';
 
 // useAISettings is the settings screen: the catalog, the current choice, and the
 // three changes it allows. Each change is saved at once.

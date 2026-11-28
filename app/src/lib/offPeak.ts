@@ -1,4 +1,4 @@
-import type { Weekday } from '../api/types';
+import type { Weekday } from '../types';
 
 const WEEKDAYS: Weekday[] = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
 const DAY_NAMES = ['月', '火', '水', '木', '金', '土', '日'];

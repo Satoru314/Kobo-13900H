@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
-import type { Status } from '../api/types';
-import { MODE_NAMES } from '../shared/modes';
-import { ROUND_RESULTS } from './rounds';
-import { useTaskDetail } from './useTaskDetail';
+import type { Status, TaskDetail } from '../../types';
+import { MODE_NAMES } from '../../lib/modes';
+import { ROUND_RESULTS } from '../../lib/rounds';
+import type { FlowLine } from '../../lib/flow';
 
 const STATUS_COLOR: Partial<Record<Status, string>> = { error: 'text-error', unresolved: 'text-orange' };
 
@@ -15,9 +15,20 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
   );
 }
 
+// What the panel shows and does, filled in by the useTaskDetail hook.
+export interface TaskDetailModel {
+  detail: TaskDetail | undefined;
+  devAI: string;
+  reviewAI: string;
+  flow: FlowLine[];
+  error: string;
+  busy: boolean;
+  retry: () => void;
+  cancel: () => void;
+}
+
 // Detail is the panel that slides in from the right when a card is opened.
-export function Detail({ id, close }: { id: number; close: () => void }) {
-  const d = useTaskDetail(id, close);
+export function Detail({ id, close, d }: { id: number; close: () => void; d: TaskDetailModel }) {
   const detail = d.detail;
   const t = detail?.task;
   return (

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { boardLayout } from './layout';
+import { boardLayout } from '../lib/layout';
 
 // useBoardLayout measures the element ref is put on and lays the board out to fill it.
 // The layout is null until the first measurement.

@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { call } from './client';
 import { keys } from './keys';
-import type { Candidate, Project } from './types';
+import type { Candidate, Project } from '../types';
 
 export function useProjects() {
   return useQuery({ queryKey: keys.projects, queryFn: () => call<Project[]>('GET', '/projects') });

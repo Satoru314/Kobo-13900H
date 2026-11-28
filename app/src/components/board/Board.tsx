@@ -1,14 +1,19 @@
-import { useTasks } from '../api/tasks';
+import type { Ref } from 'react';
+import type { TaskSummary } from '../../types';
+import { COLUMNS, order } from '../../lib/order';
+import type { BoardLayout } from '../../lib/layout';
 import { Column } from './Column';
-import { COLUMNS, order } from './order';
-import { useBoardLayout } from './useBoardLayout';
 
 // Board fills the space it is given with the six boxes and the arrows between them.
-export function Board({ open }: { open: (id: number) => void }) {
-  const tasks = useTasks().data ?? [];
-  const { ref, layout } = useBoardLayout();
+// The tasks and the layout are filled in by the route (hooks/useBoardLayout).
+export function Board({ measure, layout, tasks, open }: {
+  measure: Ref<HTMLDivElement>;
+  layout: BoardLayout | null;
+  tasks: TaskSummary[];
+  open: (id: number) => void;
+}) {
   return (
-    <div ref={ref} className="h-full">
+    <div ref={measure} className="h-full">
       {layout && (
         <div className="relative flex items-start" style={{ width: layout.width }}>
           {COLUMNS.map((boxes, i) => (

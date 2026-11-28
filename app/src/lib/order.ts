@@ -1,4 +1,4 @@
-import type { Mode, Status, TaskSummary } from '../api/types';
+import type { Mode, Status, TaskSummary } from '../types';
 
 // The boxes of the board, by column. A box lists its statuses in take order: the
 // running one first, then the waiting ones.

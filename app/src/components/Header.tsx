@@ -1,12 +1,20 @@
-import { GEAR_PATH } from '../shared/icons';
-import { Spinner } from '../shared/Spinner';
-import { useQueueControl } from './useQueueControl';
+import { GEAR_PATH } from '../lib/icons';
+import { Spinner } from './Spinner';
 
 const PRIMARY = 'border-0 bg-ink text-white hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-link';
 const GHOST = 'border border-line bg-white text-ink hover:bg-hover';
 
-export function Header({ settings, toggleSettings }: { settings: boolean; toggleSettings: () => void }) {
-  const { paused, busy, toggle, error } = useQueueControl();
+// The header's view of kobo (filled in by the useQueueControl hook): whether
+// the queue is paused, a way to flip it, and the last load-or-send error.
+export interface QueueControl {
+  paused: boolean | undefined;
+  busy: boolean;
+  toggle: () => void;
+  error: string;
+}
+
+export function Header({ settings, toggleSettings, queue }: { settings: boolean; toggleSettings: () => void; queue: QueueControl }) {
+  const { paused, busy, toggle, error } = queue;
   const back = settings ? 'ボードに戻る' : '設定';
   return (
     <header className="flex shrink-0 items-center gap-4 border-b border-divider bg-page px-[max(16px,2.5vw)] pt-4.5 pb-3.5">

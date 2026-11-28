@@ -1,6 +1,6 @@
-import type { TaskSummary } from '../api/types';
-import { CHECK_PATH } from '../shared/icons';
-import { CARD } from './layout';
+import type { TaskSummary } from '../../types';
+import { CHECK_PATH } from '../../lib/icons';
+import { CARD } from '../../lib/layout';
 
 const CI_MARKS = {
   pending: { label: 'CI 実行中', fill: 'fill-ci-pending', path: 'M8 4a4 4 0 1 1 0 8 4 4 0 0 1 0-8Z' },

@@ -1,5 +1,5 @@
-import type { Candidate } from '../api/types';
-import { Spinner } from '../shared/Spinner';
+import type { Candidate } from '../../types';
+import { Spinner } from '../Spinner';
 
 const PROBLEMS: Record<NonNullable<Candidate['problem']>, string> = { not_git: 'git ではない', not_github: 'GitHub ではない' };
 

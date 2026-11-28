@@ -2,9 +2,9 @@ import { useState, type FormEvent } from 'react';
 import { useAI } from '../api/ai';
 import { useAddProject, useCandidates, useProjects } from '../api/projects';
 import { useCreateTask } from '../api/tasks';
-import type { Mode } from '../api/types';
-import { offPeakText } from './offPeak';
-import { store, storedMode, storedProject } from './storage';
+import type { Mode } from '../types';
+import { offPeakText } from '../lib/offPeak';
+import { store, storedMode, storedProject } from '../lib/storage';
 
 // useComposer is the task form: what is typed, the chosen project and mode (kept
 // for next time), the project picker, and sending.
